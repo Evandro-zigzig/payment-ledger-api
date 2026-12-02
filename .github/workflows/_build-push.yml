@@ -36,7 +36,7 @@ jobs:
           severity: 'CRITICAL,HIGH'
           output: docker-image.sarif  
 
-      - name: Upload Trivy scan results to GitHub Security tab
+      - name: Scan results to GitHub Security tab   #Sarif action
         if: always()
         uses: github/codeql-action/upload-sarif@v4
         with:
