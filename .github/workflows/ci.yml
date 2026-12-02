@@ -1,0 +1,43 @@
+<<<<<<< Updated upstream
+=======
+name: CI 
+
+on:
+  pull_request: 
+    branches: [main]
+
+  push: 
+    branches: [main]  
+    tags: [v*.*.*]
+
+permissions: 
+  contents: read 
+
+run-name: "Deploy ${{ github.ref_name}} by @${{ github.actor}} (${{ github.sha}})"
+
+concurrency: 
+  group: ${{ github.workflow }}-${{ github.ref}}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    permissions: 
+      contents: read 
+    uses: ./.github/workflows/_quality.yml
+
+  security:
+    needs: [quality]
+    permissions:
+      contents: read 
+      security-events: write
+    uses: ./.github/workflows/_security.yml
+
+  build-and-push:
+    needs: [security]
+    permissions:
+      contents: read
+      packages: write
+      security-events: write
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    uses: ./.github/workflows/_build-push.yml
+>>>>>>> Stashed changes
