@@ -1,6 +1,6 @@
 module github.com/Evandro-zigzig/payment-ledger-api
 
-go 1.26.0
+go 1.26.11
 
 require (
 	github.com/aws/aws-sdk-go-v2 v1.32.2
