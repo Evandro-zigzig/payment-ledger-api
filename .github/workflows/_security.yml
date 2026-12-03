@@ -32,6 +32,7 @@ jobs:
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: 'fs'
+          scan-ref: '.'
           severity: 'CRITICAL,HIGH'
           format: 'sarif'
           exit-code: '1'
