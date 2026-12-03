@@ -4,9 +4,9 @@ on:
   pull_request: 
     branches: [main]
 
-  # push: 
-  #   branches: [feat/ci-pipeline]  
-  #   tags: [v*.*.*]
+  push: 
+    branches: [feat/ci-pipeline]  
+    tags: [v*.*.*]
 
 permissions: 
   contents: read 
