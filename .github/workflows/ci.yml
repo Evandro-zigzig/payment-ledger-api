@@ -5,7 +5,7 @@ on:
     branches: [main]
 
   # push: 
-  #   branches: [feat/ci-pipeline]  
+  #   branches: [main]  
   #   tags: [v*.*.*]
 
 permissions: 
